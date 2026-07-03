@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - Career Advisor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+  <!-- STARS BACKGROUND -->
+  <div class="stars left"></div>
+  <div class="stars right"></div>
+
+  <div class="auth-container">
+    
+    <h2>Create Account 🚀</h2>
+    <p>Start your career journey today</p>
+
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+    <div class="password-box">
+  <input type="password" id="password" placeholder="Password" required>
+  <span class="toggle-eye" onclick="togglePassword('password', this)">👁️</span>
+</div>
+
+<div class="password-box">
+  <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+  <span class="toggle-eye" onclick="togglePassword('confirmPassword', this)">👁️</span>
+</div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p class="switch">
+      Already have an account?
+      <a href="login.html">Login</a>
+    </p>
+
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (password !== confirmPassword) {
+        alert("❌ Passwords do not match!");
+        return;
+      }
+
+      try {
+        const res = await fetch('http://127.0.0.1:5000/register', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({name, email, password})
+        });
+
+        const data = await res.json();
+        if (res.status === 200) {
+          alert("✅ " + data.message);
+          window.location.href = "login.html"; // Redirect to login after success
+        } else {
+          alert("❌ " + data.message);
+        }
+      } catch (err) {
+        console.error(err);
+        alert("❌ Something went wrong. Try again.");
+      }
+    });
+    
+  </script>
+<script>
+  // your register code (already there)
+</script>
+
+<script>
+  // 👁️ toggle function (ADD HERE)
+  function togglePassword(id, el) {
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+      input.type = "text";
+      el.textContent = "🙈";
+    } else {
+      input.type = "password";
+      el.textContent = "👁️";
+    }
+  }
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

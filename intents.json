@@ -1,0 +1,34 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey"],
+      "responses": ["Hello 👋 How can I help you?", "Hi there 😊"]
+    },
+    {
+      "tag": "career",
+      "patterns": ["career", "careers", "suggest career", "what job", "career advice", "job options"],
+      "responses": ["Try our quiz to get your career path 🎯"]
+    },
+    {
+      "tag": "tech",
+      "patterns": ["coding", "developer", "software"],
+      "responses": ["Tech careers: Developer, AI Engineer, Data Analyst 💻"]
+    },
+    {
+      "tag": "design",
+      "patterns": ["design", "ui ux", "graphics"],
+      "responses": ["Design careers: UI/UX, Graphic Designer 🎨"]
+    },
+    {
+      "tag": "medical",
+      "patterns": ["doctor", "medical", "hospital"],
+      "responses": ["Medical careers: Doctor, Nurse 🏥"]
+    },
+    {
+      "tag": "business",
+      "patterns": ["business", "mba", "marketing"],
+      "responses": ["Business careers: Manager, Entrepreneur 💼"]
+    }
+  ]
+}

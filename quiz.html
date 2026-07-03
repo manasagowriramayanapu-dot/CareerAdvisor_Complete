@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Career Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Profile Card (top-right, always visible) ── */
+    .profile-card {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(34,211,238,0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      padding: 8px 16px 8px 10px;
+      z-index: 999;
+      box-shadow: 0 0 16px rgba(34,211,238,0.15);
+    }
+
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .profile-name {
+      color: #22d3ee;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .profile-tag {
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    /* ── Result Styles ── */
+    .result-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 10px;
+    }
+
+    .result-box h2 {
+      color: #94a3b8;
+      font-size: 16px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .result-box h1 {
+      font-size: 42px;
+      color: #22d3ee;
+      margin: 0 0 16px;
+    }
+
+    .result-box p {
+      color: #94a3b8;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .career-pill {
+      background: rgba(34,211,238,0.1);
+      border: 1px solid rgba(34,211,238,0.3);
+      color: #22d3ee;
+      padding: 8px 20px;
+      border-radius: 50px;
+      margin: 5px;
+      font-size: 14px;
+      display: inline-block;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .result-profile-badge {
+      background: rgba(236,72,153,0.1);
+      border: 1px solid rgba(236,72,153,0.3);
+      border-radius: 50px;
+      padding: 8px 20px;
+      color: #ec4899;
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .home-btn {
+      margin-top: 10px;
+      padding: 12px 30px;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(45deg, #22d3ee, #ec4899);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .home-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(34,211,238,0.4);
+    }
+
+    /* ── Profile badge on HOME (index.html) ── */
+    .nav-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(34,211,238,0.25);
+      border-radius: 50px;
+      padding: 6px 14px 6px 8px;
+      cursor: pointer;
+    }
+
+    .nav-profile-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .nav-profile-name {
+      color: #22d3ee;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    /* Back to Home Button */
+.home-btn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(45deg, #22d3ee, #ec4899);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(34,211,238,0.4);
+}
+  </style>
+</head>
+<body>
+
+  <!-- STARS -->
+  <div class="stars left"></div>
+  <div class="stars right"></div>
+
+  <!-- PROFILE CARD — top right, always visible -->
+  <div class="profile-card" id="profileCard">
+    <div class="profile-avatar" id="profileInitial">?</div>
+    <div class="profile-info">
+      <span class="profile-name" id="profileName">Loading...</span>
+      <span class="profile-tag" id="profileTag">Career Explorer</span>
+    </div>
+  </div>
+
+  <!-- TOP BAR (progress bar, hidden after quiz ends) -->
+  <div class="quiz-header" id="quizHeader">
+    <div class="user" id="userLabel">👤</div>
+    <div class="progress-bar">
+      <div id="progressFill"></div>
+    </div>
+    <div id="progressText">1 / 5</div>
+  </div>
+
+  <!-- QUIZ CARD (replaced with result after quiz) -->
+  <div class="quiz-container" id="quizContainer">
+    <h2 id="question">Question</h2>
+    <div class="options" id="options"></div>
+    <button id="nextBtn">Next →</button>
+    <!-- Back to Home button (hidden initially) -->
+  <button id="homeBtn" class="home-btn" style="display:none;">🏠 Back to Home</button>
+</div>
+  </div>
+  
+   
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    // Load username into profile card
+    const username = localStorage.getItem("username") || "Student";
+    document.getElementById("profileName").textContent = username;
+    document.getElementById("profileInitial").textContent = username.charAt(0).toUpperCase();
+    document.getElementById("userLabel").textContent = "👤 " + username;
+
+    // Watch for quiz result and update profile tag
+   function updateProfileTag() {
+  const userData = JSON.parse(localStorage.getItem("userData") || "{}");
+
+  if (userData.result) {
+    document.getElementById("profileTag").textContent =
+      "🚀 " + userData.result.toUpperCase();
+  }
+}
+  </script>
+ 
+</div>
+</body>
+</html>
